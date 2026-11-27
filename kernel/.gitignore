@@ -4,6 +4,7 @@
 /freestanding-c-hdrs
 /freestanding-cxx-hdrs
 /freestanding-lgrt
+/gmake-toolchain-helper
 /limine-protocol
 /bin-*
 /obj-*
