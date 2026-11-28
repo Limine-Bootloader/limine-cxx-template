@@ -151,7 +151,8 @@ override LDFLAGS += \
     -Wl,-T,linker-scripts/$(ARCH).lds
 
 # Architecture specific internal flags, and the macro that compilers define
-# for the architecture, which the toolchain helper checks for.
+# for the architecture, which the toolchain helper checks for, with those of
+# the flags that pick it.
 ifeq ($(ARCH),x86_64)
     override SHARED_FLAGS += \
         -m64 \
@@ -166,6 +167,7 @@ ifeq ($(ARCH),x86_64)
         -f elf64 \
         $(NASMFLAGS)
     override TCH_TARGET_MACRO := __x86_64__
+    override TCH_TARGET_FLAGS := -m64
 endif
 ifeq ($(ARCH),aarch64)
     override SHARED_FLAGS += \
