@@ -53,6 +53,15 @@ SECTIONS
     /* Move to the next memory page for .data */
     . = ALIGN(CONSTANT(MAXPAGESIZE));
 
+    /* The GOT, which some code loads addresses from, and some linkers always create. */
+    .got : {
+        *(.got)
+    } :data
+
+    .got.plt : {
+        *(.got.plt)
+    } :data
+
     /* C++ is a language that allows for global constructors. In order to obtain the */
     /* address of the ".init_array" section we need to define a symbol for it. */
     /* The section is writable, so it needs to be mapped to :data. */
@@ -92,11 +101,9 @@ SECTIONS
         *(COMMON)
     } :data
 
-    /* Discard .note.* and .eh_frame* since they may cause issues on some hosts, */
-    /* and the GOT, which nothing in the kernel needs but some linkers create. */
+    /* Discard .note.* and .eh_frame* since they may cause issues on some hosts. */
     /DISCARD/ : {
         *(.eh_frame*)
         *(.note .note.*)
-        *(.got .got.*)
     }
 }
